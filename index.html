@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple ToDo App</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#dfc2f8;
+      display:flex;
+      justify-content:center;
+      padding-top:50px;
+   
+    }
+    .container{
+      width:360px;
+      background:#dfafd6;
+      padding:20px;
+      border-radius:15px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      border: 2px solid black;
+    }
+    .header{
+      background:#df3aa2;
+      padding:15px;
+      border-radius:0 0 40px 40px;
+      text-align:center;
+      font-weight:bold;
+      font-size:22px;
+      margin-bottom:15px;
+      border: 1px solid black;
+    }
+    #list .item{
+      border:1px solid #777;
+      border-radius:20px;
+      padding:10px 15px;
+      margin-bottom:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#eae4e6;
+      font-size:16px;
+      border: 1px solid black;
+    }
+    #list .item button{
+      background:#e53e3e;
+      border:none;
+      border-radius:50%;
+      width:25px;
+      height:25px;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+    }
+    .add-task{
+      display:flex;
+      gap:10px;
+      margin-top:15px;
+    }
+    .add-task input{
+      flex:1;
+      padding:10px;
+      border-radius:20px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:14px;
+    }
+    .add-task button{
+      padding:10px 15px;
+      border:none;
+      border-radius:20px;
+      background:#4a90e2;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">Simple ToDo App</div>
+
+    <div id="list"></div>
+
+    <div class="add-task">
+      <input id="task" placeholder="Add a task">
+      <button onclick="addTask()">Add</button>
+    </div>
+  </div>
+
+  <script>
+    // Array of tasks
+    var todoItems = ["Wakeup Early","Exercise","Study","Coding","College"];
+
+    // Function to show tasks
+    function showTasks(){
+      var list = document.getElementById("list");
+      list.innerHTML = "";
+      for(var i=0;i<todoItems.length;i++){
+        list.innerHTML = list.innerHTML +
+          '<div class="item">'+
+          todoItems[i]+
+          ' <button onclick="deleteTask('+i+')">X</button>'+
+          '</div>';
+      }
+      console.log(todoItems); // shows current tasks in console
+    }
+
+    showTasks(); // display tasks initially
+
+    // Function to add task
+    function addTask(){
+      var t = document.getElementById("task").value;
+      if(t === "") return; // ignore empty input
+      todoItems.push(t);    // add to array
+      document.getElementById("task").value = "";
+      showTasks();          // refresh list
+    }
+
+    // Function to delete task
+    function deleteTask(i){
+      todoItems.splice(i,1); // remove task from array
+      showTasks();           // refresh list
+    }
+  </script>
+
+</body>
+</html>
